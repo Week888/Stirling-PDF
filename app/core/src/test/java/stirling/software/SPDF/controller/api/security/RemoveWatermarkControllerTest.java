@@ -161,6 +161,31 @@ class RemoveWatermarkControllerTest {
     }
 
     @Test
+    @DisplayName(
+            "Auto-selects Chinese font when adding Chinese watermark with default roman alphabet")
+    void autoDetectsChineseFontForAddWatermark() throws Exception {
+        MockMultipartFile input =
+                new MockMultipartFile(
+                        "fileInput", "sample.pdf", MediaType.APPLICATION_PDF_VALUE, basePdfBytes);
+        when(pdfDocumentFactory.load(any(MultipartFile.class)))
+                .thenAnswer(inv -> Loader.loadPDF(inv.<MultipartFile>getArgument(0).getBytes()));
+
+        AddWatermarkRequest addReq = new AddWatermarkRequest();
+        addReq.setFileInput(input);
+        addReq.setWatermarkType("text");
+        addReq.setWatermarkText("测试中文水印 2026");
+        addReq.setRotation(30f);
+
+        ResponseEntity<Resource> resp = addController.addWatermark(addReq);
+        assertEquals(HttpStatus.OK, resp.getStatusCode());
+        byte[] bytes = readResponse(resp);
+        try (PDDocument doc = Loader.loadPDF(bytes)) {
+            String text = new PDFTextStripper().getText(doc).replaceAll("\\s+", "");
+            assertTrue(text.contains("测试中文水印2026"), "Expected Chinese watermark text in PDF");
+        }
+    }
+
+    @Test
     @DisplayName("Rejects path traversal filenames")
     void rejectsPathTraversalFilename() {
         MockMultipartFile badFile =

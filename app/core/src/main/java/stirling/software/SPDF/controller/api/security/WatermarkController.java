@@ -108,7 +108,10 @@ public class WatermarkController {
                 throw new SecurityException("Invalid file path in watermarkImage");
             }
         }
-        String alphabet = request.getAlphabet();
+        String alphabet =
+                "text".equalsIgnoreCase(watermarkType)
+                        ? resolveAlphabet(request.getAlphabet(), watermarkText)
+                        : request.getAlphabet();
         float fontSize = request.getFontSize();
         float rotation = request.getRotation();
         float opacity = request.getOpacity();
@@ -195,6 +198,45 @@ public class WatermarkController {
                     watermarkType);
         }
         return watermarkType;
+    }
+
+    private static String resolveAlphabet(String requestedAlphabet, String watermarkText) {
+        if (requestedAlphabet != null
+                && !requestedAlphabet.isBlank()
+                && !"roman".equalsIgnoreCase(requestedAlphabet)) {
+            return requestedAlphabet;
+        }
+        if (watermarkText == null || watermarkText.isEmpty()) {
+            return requestedAlphabet != null && !requestedAlphabet.isBlank()
+                    ? requestedAlphabet
+                    : "roman";
+        }
+        boolean hasCjk = false;
+        for (int i = 0; i < watermarkText.length(); ) {
+            int cp = watermarkText.codePointAt(i);
+            i += Character.charCount(cp);
+            if ((cp >= 0xAC00 && cp <= 0xD7AF)
+                    || (cp >= 0x1100 && cp <= 0x11FF)
+                    || (cp >= 0x3130 && cp <= 0x318F)) {
+                return "korean";
+            }
+            if ((cp >= 0x3040 && cp <= 0x30FF) || (cp >= 0x31F0 && cp <= 0x31FF)) {
+                return "japanese";
+            }
+            if ((cp >= 0x0600 && cp <= 0x06FF) || (cp >= 0x0750 && cp <= 0x077F)) {
+                return "arabic";
+            }
+            if (cp >= 0x0E00 && cp <= 0x0E7F) {
+                return "thai";
+            }
+            if ((cp >= 0x4E00 && cp <= 0x9FFF)
+                    || (cp >= 0x3400 && cp <= 0x4DBF)
+                    || (cp >= 0x3000 && cp <= 0x303F)
+                    || (cp >= 0xFF00 && cp <= 0xFFEF)) {
+                hasCjk = true;
+            }
+        }
+        return hasCjk ? "chinese" : "roman";
     }
 
     /**
