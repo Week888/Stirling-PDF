@@ -23,6 +23,20 @@ Stirling PDF is a powerful, open-source PDF editing platform. Run it as a person
 
 ![Stirling PDF - Dashboard](docs/images/home-light.png)
 
+## Fork Additions / 本分支新增功能
+
+### One-Click Lossless PDF Watermark Removal / 无损一键去除 PDF 水印 (`/remove-watermark`)
+
+Added a native, lossless electronic PDF watermark removal tool powered by Apache PDFBox (zero external Python/Go runtime dependencies):
+
+- **UI Route**: `/remove-watermark` (under **Document Security** / **文档安全**, with full English & Simplified Chinese localization)
+- **REST API**: `POST /api/v1/security/remove-watermark`
+- **Capabilities**:
+  - **Diagonal / rotated text removal** (default ON): parses page content streams and nested `PDFormXObject` streams, tracking `q`/`Q` graphics state, `cm` CTM, and `Tm` text matrices to strip selectable tilted watermark text (including CJK subset fonts) while preserving horizontal/vertical body text, tables, images, QR codes, and stamps losslessly.
+  - **Semi-transparent text removal** (default ON): detects reduced-opacity text via `ExtGState` (`ca`/`CA`), including horizontal watermarks.
+  - **Standard PDF watermark objects** (default ON): removes `/Watermark` annotations, `/Artifact /Watermark` marked-content blocks, watermark OCG layers, and rotated/transparent pure-text Form XObjects.
+  - **Custom watermark keyword matching** (optional): decodes text via `PDFont.toUnicode` to strip specified watermark words/phrases (supports comma/newline-separated terms and optional case sensitivity).
+
 ## Key Capabilities
 
 - **Everywhere you work** - Desktop client, browser UI, and self-hosted server with a private API.
