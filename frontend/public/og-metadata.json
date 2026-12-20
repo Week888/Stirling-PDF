@@ -60,6 +60,11 @@
       "title": "Add Watermark to PDF - Stirling PDF",
       "description": "Add a custom watermark to your PDF document."
     },
+    "removeWatermark": {
+      "image": "/og_images/home.png",
+      "title": "Remove Watermark - Stirling PDF",
+      "description": "Losslessly remove diagonal text, semi-transparent text, or PDF watermark layers."
+    },
     "sanitize": {
       "image": "/og_images/sanitize.png",
       "title": "Sanitize PDF - Stirling PDF",
@@ -805,6 +810,7 @@
     "/remove-image": "removeImage",
     "/change-permissions": "changePermissions",
     "/watermark": "watermark",
+    "/remove-watermark": "removeWatermark",
     "/sanitize": "sanitize",
     "/split": "split",
     "/merge": "merge",

@@ -1226,6 +1226,36 @@ export interface RemoveBlankPagesRequest {
    */
   whitePercent?: number;
 }
+export interface RemoveWatermarkRequest {
+  /**
+   * Whether custom watermarkText matching is case-sensitive
+   */
+  caseSensitive?: boolean;
+  /**
+   * Minimum tilt in degrees from horizontal or vertical axes to classify text as diagonal
+   */
+  minRotationAngle?: number;
+  /**
+   * Opacity threshold (0.01 - 0.99); text with opacity at or below this value is removed when removeTransparentText is enabled
+   */
+  opacityThreshold?: number;
+  /**
+   * Remove selectable text drawn at a diagonal angle (tilted away from 0/90/180/270 degrees)
+   */
+  removeDiagonalText?: boolean;
+  /**
+   * Remove selectable text drawn with reduced opacity via an extended graphics state
+   */
+  removeTransparentText?: boolean;
+  /**
+   * Remove standard PDF watermark annotations, Artifact/Watermark marked content, and watermark layers
+   */
+  removeWatermarkObjects?: boolean;
+  /**
+   * Optional watermark text or keywords to match and remove (separate multiple entries with newlines or commas)
+   */
+  watermarkText?: string;
+}
 export interface RemovePasswordRequest {
   /**
    * Permissions password to remove. Supplying this field enables selective removal; leave blank to retain the permissions password.
@@ -1739,6 +1769,7 @@ export type ToolEndpoint =
   | "/api/v1/security/redact-execute"
   | "/api/v1/security/remove-cert-sign"
   | "/api/v1/security/remove-password"
+  | "/api/v1/security/remove-watermark"
   | "/api/v1/security/sanitize-pdf"
   | "/api/v1/security/timestamp-pdf"
   | "/api/v1/security/validate-compliance"
@@ -1844,6 +1875,7 @@ export interface ToolApiParams {
   "/api/v1/security/redact-execute": RedactExecuteRequest;
   "/api/v1/security/remove-cert-sign": SecurityRemoveCertSignRequest;
   "/api/v1/security/remove-password": RemovePasswordRequest;
+  "/api/v1/security/remove-watermark": RemoveWatermarkRequest;
   "/api/v1/security/sanitize-pdf": SanitizePdfRequest;
   "/api/v1/security/timestamp-pdf": TimestampPdfRequest;
   "/api/v1/security/validate-compliance": SecurityValidateComplianceRequest;
@@ -1950,6 +1982,7 @@ export const TOOL_ENDPOINTS = [
   "/api/v1/security/redact-execute",
   "/api/v1/security/remove-cert-sign",
   "/api/v1/security/remove-password",
+  "/api/v1/security/remove-watermark",
   "/api/v1/security/sanitize-pdf",
   "/api/v1/security/timestamp-pdf",
   "/api/v1/security/validate-compliance",

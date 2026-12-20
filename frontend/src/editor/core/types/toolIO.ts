@@ -726,6 +726,11 @@ export const TOOL_IO: ToolIOTable = {
     produces: "PDF",
     arity: "SISO",
   },
+  "/api/v1/security/remove-watermark": {
+    accepts: ["PDF"],
+    produces: "PDF",
+    arity: "SISO",
+  },
   "/api/v1/security/auto-redact": {
     accepts: ["PDF"],
     produces: "PDF",

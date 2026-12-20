@@ -60,6 +60,7 @@ export const TOOL_CREDIT_COSTS: Partial<Record<ToolId, number>> = {
   pdfTextEditor: CREDIT_COSTS.MEDIUM,
   changeMetadata: CREDIT_COSTS.MEDIUM,
   watermark: CREDIT_COSTS.MEDIUM,
+  removeWatermark: CREDIT_COSTS.MEDIUM,
   bookletImposition: CREDIT_COSTS.MEDIUM,
   pdfToSinglePage: CREDIT_COSTS.MEDIUM,
   removeBlanks: CREDIT_COSTS.MEDIUM,

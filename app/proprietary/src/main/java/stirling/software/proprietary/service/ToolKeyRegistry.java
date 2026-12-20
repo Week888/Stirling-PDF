@@ -31,6 +31,7 @@ public class ToolKeyRegistry {
                     "removeImage",
                     "changePermissions",
                     "watermark",
+                    "removeWatermark",
                     "sanitize",
                     "split",
                     "merge",

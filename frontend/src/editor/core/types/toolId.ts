@@ -18,6 +18,7 @@ export const CORE_REGULAR_TOOL_IDS = [
   "removeImage",
   "changePermissions",
   "watermark",
+  "removeWatermark",
   "sanitize",
   "split",
   "merge",

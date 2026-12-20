@@ -6419,6 +6419,11 @@ desc = "Remove the opening password, permissions password, or both."
 tags = "unlock,remove password,unlock PDF,decrypt,remove encryption,unprotect,open protected PDF,password removal,unlock protected,disable password,remove security,remove owner password"
 title = "Remove Password"
 
+[home.removeWatermark]
+desc = "Losslessly remove diagonal text, semi-transparent text, or PDF watermark layers."
+tags = "remove watermark,delete watermark,strip watermark,clean watermark,unwatermark,diagonal watermark,text watermark,remove stamp"
+title = "Remove Watermark"
+
 [home.reorganizePages]
 desc = "Rearrange, duplicate, or delete PDF pages with visual drag-and-drop control."
 tags = "rearrange,reorder,organize,reorganize,move pages,page order,sort pages,arrange pages,shuffle,resequence"
@@ -12702,6 +12707,56 @@ failed = "An error occurred while removing pages."
 error = "Invalid page number format. Use numbers, ranges (1-5), or mathematical expressions (2n+1)"
 label = "Pages to Remove"
 placeholder = "e.g., 1,3,5-8,10"
+
+[removeWatermark]
+submit = "Remove Watermark"
+tags = "remove watermark,delete watermark,strip watermark,clean watermark,diagonal watermark"
+title = "Remove Watermark"
+
+[removeWatermark.caseSensitive]
+label = "Case-sensitive text match"
+
+[removeWatermark.error]
+failed = "An error occurred while removing watermarks from the PDF."
+
+[removeWatermark.minRotationAngle]
+label = "Minimum tilt angle (degrees)"
+
+[removeWatermark.opacityThreshold]
+label = "Opacity Threshold"
+
+[removeWatermark.removeDiagonalText]
+desc = "Strips tilted selectable watermark text while keeping horizontal and vertical text untouched."
+label = "Remove diagonal / rotated text"
+
+[removeWatermark.removeTransparentText]
+desc = "Removes text drawn with reduced opacity, including horizontal watermarks."
+label = "Remove semi-transparent text"
+
+[removeWatermark.removeWatermarkObjects]
+desc = "Removes standard PDF watermark annotations, Artifact/Watermark blocks, and watermark layers."
+label = "Remove PDF watermark layers & annotations"
+
+[removeWatermark.results]
+title = "Watermark Removal Results"
+
+[removeWatermark.settings]
+title = "Detection Rules"
+
+[removeWatermark.tooltip.description]
+bullet1 = "One-click defaults automatically strip diagonal and semi-transparent text watermarks"
+bullet2 = "Preserves normal horizontal/vertical text, tables, images, and layout 100% losslessly"
+bullet3 = "Optionally target exact watermark words or phrases if needed"
+text = "Removes diagonal text, semi-transparent text, watermark layers, or specified watermark phrases directly from PDF objects without degrading page quality."
+title = "Lossless electronic PDF watermark removal"
+
+[removeWatermark.tooltip.header]
+title = "Remove Watermark Overview"
+
+[removeWatermark.watermarkText]
+desc = "Enter specific text or keywords to strip (separate multiple entries with commas or new lines)."
+label = "Specific watermark text (optional)"
+placeholder = "e.g. CONFIDENTIAL, DRAFT"
 
 [removePages.results]
 title = "Page Removal Results"

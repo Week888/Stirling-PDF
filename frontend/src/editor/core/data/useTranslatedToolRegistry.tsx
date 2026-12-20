@@ -28,6 +28,7 @@ import { sanitizeOperationConfig } from "@editor/hooks/tools/sanitize/useSanitiz
 import { repairOperationConfig } from "@editor/hooks/tools/repair/useRepairOperation";
 import { archivePdfOperationConfig } from "@editor/hooks/tools/archivePdf/useArchivePdfOperation";
 import { addWatermarkOperationConfig } from "@editor/hooks/tools/addWatermark/useAddWatermarkOperation";
+import { removeWatermarkOperationConfig } from "@editor/hooks/tools/removeWatermark/useRemoveWatermarkOperation";
 import { addStampOperationConfig } from "@editor/components/tools/addStamp/useAddStampOperation";
 import { addAttachmentsOperationConfig } from "@editor/hooks/tools/addAttachments/useAddAttachmentsOperation";
 import { createPortfolioOperationConfig } from "@editor/hooks/tools/createPortfolio/useCreatePortfolioOperation";
@@ -279,6 +280,25 @@ export function useTranslatedToolCatalog(): TranslatedToolCatalog {
             import("@editor/components/tools/addWatermark/AddWatermarkSingleStepSettings"),
         ),
         synonyms: getSynonyms(t, "watermark"),
+      },
+      removeWatermark: {
+        icon: <Icon name="eraser" size="1.5rem" />,
+        name: t("home.removeWatermark.title", "Remove Watermark"),
+        component: lazy(() => import("@editor/tools/RemoveWatermark")),
+        maxFiles: -1,
+        description: t(
+          "home.removeWatermark.desc",
+          "Losslessly remove diagonal text, semi-transparent text, or PDF watermark layers.",
+        ),
+        categoryId: ToolCategoryId.STANDARD_TOOLS,
+        subcategoryId: SubcategoryId.DOCUMENT_SECURITY,
+        endpoints: ["remove-watermark"],
+        operationConfig: asRegistryConfig(removeWatermarkOperationConfig),
+        automationSettings: lazySettings(
+          () =>
+            import("@editor/components/tools/removeWatermark/RemoveWatermarkSettings"),
+        ),
+        synonyms: getSynonyms(t, "removeWatermark"),
       },
       addStamp: {
         icon: <Icon name="stamp" size="1.5rem" />,

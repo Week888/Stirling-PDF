@@ -53,6 +53,7 @@ export const URL_TO_TOOL_MAP: Record<string, ToolId> = {
   "/ocr-pdf": "ocr",
   "/watermark": "watermark",
   "/add-watermark": "watermark",
+  "/remove-watermark": "removeWatermark",
   "/add-image": "addImage",
   "/add-stamp": "addStamp",
   "/add-page-numbers": "addPageNumbers",

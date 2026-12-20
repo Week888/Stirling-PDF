@@ -6411,6 +6411,11 @@ desc = "移除打开密码、权限密码，或同时移除二者。"
 tags = "解锁,移除密码,解锁 PDF,解密,移除加密,取消保护,打开受保护 PDF,密码移除,解锁受保护,禁用密码,移除安全设置,移除所有者密码"
 title = "删除密码"
 
+[home.removeWatermark]
+desc = "无损一键去除 PDF 中的斜向文字水印、半透明水印和水印图层。"
+tags = "去水印,移除水印,删除水印,清除水印,一键去水印,斜向水印,文字水印,remove watermark"
+title = "去除水印"
+
 [home.reorganizePages]
 desc = "通过可视化拖放控制重新排列、复制或删除 PDF 页面。"
 tags = "重新排列,重新排序,整理,重新整理,移动页面,页面顺序,页面排序,排列页面,打乱,重新排序"
@@ -12665,6 +12670,56 @@ failed = "移除页面时发生错误。"
 error = "无效的页码格式。使用数字、范围（1-5）或数学表达式（2n+1）"
 label = "要移除的页面"
 placeholder = "例如：1,3,5-8,10"
+
+[removeWatermark]
+submit = "一键去除水印"
+tags = "去水印,移除水印,删除水印,清除水印,斜向水印"
+title = "去除水印"
+
+[removeWatermark.caseSensitive]
+label = "区分大小写匹配"
+
+[removeWatermark.error]
+failed = "去除 PDF 水印时发生错误。"
+
+[removeWatermark.minRotationAngle]
+label = "最小倾斜角度（度）"
+
+[removeWatermark.opacityThreshold]
+label = "透明度阈值"
+
+[removeWatermark.removeDiagonalText]
+desc = "自动清理倾斜排布的可选中文字水印，完整保留水平和垂直正文。"
+label = "去除斜向 / 旋转文字水印"
+
+[removeWatermark.removeTransparentText]
+desc = "移除低透明度的文字水印（含水平半透明水印）。"
+label = "去除半透明文字水印"
+
+[removeWatermark.removeWatermarkObjects]
+desc = "移除标准 PDF 水印注释、Artifact/Watermark 标记块及水印图层。"
+label = "去除 PDF 水印图层与注释"
+
+[removeWatermark.results]
+title = "去水印结果"
+
+[removeWatermark.settings]
+title = "水印检测规则"
+
+[removeWatermark.tooltip.description]
+bullet1 = "默认配置支持一键自动去除斜向和半透明文字水印"
+bullet2 = "100% 无损保留正文文字、表格、图片、印章与原有排版"
+bullet3 = "也可按需输入指定水印关键词定向清理"
+text = "直接解析并清理 PDF 底层水印对象，无需转图或重绘，无损保留原文清晰度。"
+title = "无损电子版 PDF 去水印"
+
+[removeWatermark.tooltip.header]
+title = "去除水印说明"
+
+[removeWatermark.watermarkText]
+desc = "可选：输入要定向删除的水印文字或关键词（多个关键词可用逗号或换行分隔）。"
+label = "指定水印文字（可选）"
+placeholder = "例如：内部资料, 机密"
 
 [removePages.results]
 title = "移除页面结果"
