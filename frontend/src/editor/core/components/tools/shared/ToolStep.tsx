@@ -114,7 +114,8 @@ const ToolStep = ({
         <Flex
           align="center"
           justify="space-between"
-          mb="sm"
+          mb={isCollapsed ? 0 : "sm"}
+          mih={36}
           style={{
             cursor: onCollapsedClick ? "pointer" : "default",
           }}
@@ -137,14 +138,14 @@ const ToolStep = ({
               size="1.2rem"
               style={{
                 color: "var(--mantine-color-dimmed)",
-                opacity: onCollapsedClick ? 1 : 0.5,
+                opacity: onCollapsedClick ? 1 : 0.45,
               }}
             />
           </Flex>
         </Flex>
 
         {!isCollapsed && (
-          <Stack gap="sm" pl={_noPadding ? 0 : "sm"}>
+          <Stack gap="sm" px={_noPadding ? 0 : "xs"}>
             {helpText && (
               <Text size="sm" c="dimmed">
                 {helpText}
@@ -157,8 +158,7 @@ const ToolStep = ({
       <Divider
         style={{
           color: "var(--c-border)",
-          marginLeft: "1rem",
-          marginRight: "-0.5rem",
+          marginInline: "0.5rem",
         }}
       />
     </div>

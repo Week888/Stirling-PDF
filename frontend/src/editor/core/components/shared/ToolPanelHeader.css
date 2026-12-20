@@ -129,3 +129,19 @@
   width: 1.5rem;
   height: 1.5rem;
 }
+
+@media (max-width: 64rem) {
+  .sui-panelhdr.sui-panelhdr--slim {
+    min-height: 52px;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+  }
+
+  .sui-panelhdr__label {
+    font-size: 1rem;
+  }
+
+  .sui-panelhdr__close {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}

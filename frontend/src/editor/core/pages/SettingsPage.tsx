@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from "@editor/ui/Icon";
+import { ActionIcon } from "@editor/ui/ActionIcon";
 import { useTranslation } from "react-i18next";
 import { LoadingFallback } from "@editor/components/shared/LoadingFallback";
 import { useSectionHeadings } from "@editor/components/settings/useSectionHeadings";
@@ -234,6 +235,16 @@ const SettingsPageInner: React.FC = () => {
         aria-label={t("settings.title", "Settings")}
       >
         <div className="settings-page__nav-head">
+          {isMobile && (
+            <ActionIcon
+              variant="tertiary"
+              size="md"
+              onClick={() => void requestNavigation(goToStartupView)}
+              aria-label={t("back", "Back")}
+            >
+              <Icon name="arrow-left" size="1.25rem" />
+            </ActionIcon>
+          )}
           <span className="settings-page__nav-title">
             {t("settings.title", "Settings")}
           </span>
@@ -377,6 +388,15 @@ const SettingsPageInner: React.FC = () => {
               <span className="settings-page__mobile-bar-title">
                 {activeGroup}
               </span>
+              <ActionIcon
+                variant="tertiary"
+                size="md"
+                onClick={() => void requestNavigation(goToStartupView)}
+                aria-label={t("close", "Close")}
+                style={{ marginInlineStart: "auto" }}
+              >
+                <Icon name="x" size="1.25rem" />
+              </ActionIcon>
             </div>
           )}
           <div className={`modal-body${fullBleed ? " is-full-bleed" : ""}`}>

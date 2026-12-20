@@ -91,3 +91,44 @@ code {
     transparent
   );
 }
+
+/* Global mobile ergonomics across all tools, forms, and modals. */
+@media (max-width: 64rem) {
+  .tool-panel__tool-layer,
+  .tool-picker-scrollable,
+  .modal-content-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mantine-Slider-thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mantine-Checkbox-label,
+  .mantine-Radio-label,
+  .mantine-Switch-label {
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 48rem) {
+  /* Prevent iOS Safari from auto-zooming the viewport on input focus. */
+  .mantine-Input-input,
+  .mantine-Textarea-input,
+  .mantine-Select-input,
+  .mantine-NumberInput-input,
+  .mantine-TextInput-input,
+  .mantine-PasswordInput-innerInput {
+    font-size: 16px;
+    min-height: 40px;
+  }
+
+  .mantine-Modal-inner {
+    padding: 0.75rem;
+  }
+
+  .mantine-Modal-content {
+    max-width: 100%;
+  }
+}

@@ -99,7 +99,7 @@ const RemoveWatermarkSettings = ({
             <Text id={opacityLabelId} size="sm" fw={500}>
               {opacityLabel}
             </Text>
-            <Group align="center">
+            <Group align="center" wrap="wrap" gap="sm">
               <NumberInput
                 aria-labelledby={opacityLabelId}
                 value={parameters.opacityThreshold}
@@ -114,7 +114,7 @@ const RemoveWatermarkSettings = ({
                 step={5}
                 size="sm"
                 rightSection="%"
-                style={{ width: "80px" }}
+                style={{ width: "84px", flexShrink: 0 }}
                 disabled={disabled}
               />
               <Slider
@@ -123,7 +123,7 @@ const RemoveWatermarkSettings = ({
                 min={1}
                 max={99}
                 step={1}
-                style={{ flex: 1 }}
+                style={{ flex: "1 1 140px" }}
                 disabled={disabled}
                 thumbLabel={opacityLabel}
               />

@@ -586,6 +586,11 @@ export default function HomePage() {
           <Button
             variant="tertiary"
             className="mobile-bottom-button"
+            data-active={
+              navigationState.workbench === "signing" || mobileSignOpen
+                ? "true"
+                : undefined
+            }
             aria-label={
               quickNavHost?.signingBadge
                 ? t(
@@ -597,7 +602,7 @@ export default function HomePage() {
             }
             onClick={() => setMobileSignOpen((open) => !open)}
           >
-            <Icon name="pen-tool" size="1.5rem" />
+            <Icon name="pen-tool" size="1.25rem" />
             {quickNavHost && quickNavHost.signingBadge > 0 && (
               <span className="sign-menu__trigger-badge" aria-hidden>
                 {quickNavHost.signingBadge}
@@ -612,6 +617,13 @@ export default function HomePage() {
       <Button
         variant="tertiary"
         className="mobile-bottom-button"
+        data-active={
+          !isWorkspaceHub &&
+          navigationState.workbench !== "signing" &&
+          selectedToolKey !== "automate"
+            ? "true"
+            : undefined
+        }
         aria-label={t("quickAccess.allTools", "Tools")}
         onClick={() => {
           leaveMyFiles();
@@ -621,7 +633,7 @@ export default function HomePage() {
           }
         }}
       >
-        <Icon name="layout-grid" size={"1.5rem"} />
+        <Icon name="layout-grid" size={"1.25rem"} />
         <span className="mobile-bottom-button-label">
           {t("quickAccess.allTools", "Tools")}
         </span>
@@ -630,6 +642,11 @@ export default function HomePage() {
         <Button
           variant="tertiary"
           className="mobile-bottom-button"
+          data-active={
+            !isWorkspaceHub && selectedToolKey === "automate"
+              ? "true"
+              : undefined
+          }
           aria-label={t("quickAccess.automate", "Automate")}
           onClick={() => {
             leaveMyFiles();
@@ -639,7 +656,7 @@ export default function HomePage() {
             }
           }}
         >
-          <Icon name="git-branch" size="1.5rem" />
+          <Icon name="git-branch" size="1.25rem" />
           <span className="mobile-bottom-button-label">
             {t("quickAccess.automate", "Automate")}
           </span>
@@ -648,10 +665,11 @@ export default function HomePage() {
       <Button
         variant="tertiary"
         className="mobile-bottom-button"
+        data-active={isWorkspaceHub ? "true" : undefined}
         aria-label={t("home.mobile.openFiles", "Open files")}
         onClick={() => navigate("/files")}
       >
-        <Icon name="folder" size="1.5rem" />
+        <Icon name="folder" size="1.25rem" />
         <span className="mobile-bottom-button-label">
           {t("quickAccess.files", "Files")}
         </span>
@@ -662,7 +680,7 @@ export default function HomePage() {
         aria-label={t("quickAccess.config", "Config")}
         onClick={openSettings}
       >
-        <Icon name="settings" size="1.5rem" />
+        <Icon name="settings" size="1.25rem" />
         <span className="mobile-bottom-button-label">
           {t("quickAccess.config", "Config")}
         </span>
@@ -671,7 +689,7 @@ export default function HomePage() {
   );
 
   return (
-    <div className="h-screen overflow-hidden">
+    <div className="h-full overflow-hidden">
       {processingFolderCreation.dialog}
       {policiesEnabled && <PolicyAutoRunController />}
       <QuickNavHostBridge

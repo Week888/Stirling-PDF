@@ -8,6 +8,7 @@
 
 .mobile-toggle {
   padding: 0.5rem 0.75rem;
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
   border-bottom: 1px solid var(--c-border-subtle);
   background: var(--c-bg-raised);
   display: flex;
@@ -56,11 +57,14 @@
 .mobile-toggle-button {
   border: none;
   border-radius: 9999px;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.8125rem;
+  padding: 0.5rem 0.9rem;
+  min-height: 40px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--c-text-subtle);
   background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
   transition:
     background 0.2s ease,
     color 0.2s ease;
@@ -168,38 +172,69 @@
 }
 
 .mobile-bottom-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  padding: 0.5rem;
-  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch;
+  padding: 0.35rem 0.25rem;
+  padding-bottom: calc(0.35rem + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--c-border-subtle);
   background: var(--c-bg-raised);
-  gap: 0.5rem;
+  gap: 0.125rem;
   position: relative;
   z-index: 10;
   touch-action: manipulation;
 }
 
-.mobile-bottom-button {
-  flex: 1;
+.mobile-bottom-bar > * {
+  min-width: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  padding: 0.5rem;
+}
+
+.mobile-bottom-button {
+  width: 100%;
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto !important;
+  min-height: 52px !important;
+  padding: 0.35rem 0.2rem !important;
   border: none;
   background: transparent;
-  color: var(--c-text);
+  color: var(--c-text-muted);
   cursor: pointer;
   border-radius: 0.5rem;
-  transition: background 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
-  min-height: 44px;
+}
+
+/* Stack icon over label inside Mantine Button's inner wrappers so 5 items fit
+   cleanly on narrow phones without clipping labels horizontally. */
+.mobile-bottom-button .mantine-Button-inner,
+.mobile-bottom-button .mantine-Button-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.mobile-bottom-button[data-active="true"] {
+  background: var(--c-primary-subtle);
+  color: var(--c-accent-text);
+}
+
+.mobile-bottom-button[data-active="true"] .mobile-bottom-button-label {
+  color: var(--c-accent-text);
+  font-weight: 600;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -213,8 +248,13 @@
 }
 
 .mobile-bottom-button-label {
-  font-size: 0.75rem;
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.6875rem;
+  line-height: 1.2;
   font-weight: 500;
   color: var(--c-text-subtle);
-  margin-inline-start: 0.25rem;
+  margin-inline-start: 0;
 }

@@ -20,3 +20,11 @@
   box-shadow: 0 var(--mantine-spacing-sm) 0 0
     var(--c-surface, var(--mantine-color-body));
 }
+
+@media (max-width: 64rem) {
+  .executeFooter {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid var(--c-border-subtle);
+  }
+}

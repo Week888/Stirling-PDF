@@ -37,6 +37,13 @@ Added a native, lossless electronic PDF watermark removal tool powered by Apache
   - **Standard PDF watermark objects** (default ON): removes `/Watermark` annotations, `/Artifact /Watermark` marked-content blocks, watermark OCG layers, and rotated/transparent pure-text Form XObjects.
   - **Custom watermark keyword matching** (optional): decodes text via `PDFont.toUnicode` to strip specified watermark words/phrases (supports comma/newline-separated terms and optional case sensitivity).
 
+### Mobile Web Adaptation / 全局移动端响应式适配
+
+- Fixed mobile viewport height (`100dvh`) and iOS/Android safe-area insets so bottom navigation and primary action bars are never clipped by mobile browser chrome.
+- Redesigned the mobile bottom navigation bar into an equal-width grid with stacked icon + label tabs, clear active-state indicators, and `>= 52px` touch targets (eliminating label truncation on narrow screens).
+- Upgraded all 50+ tool list items, top tab switcher, file upload tiles, primary action buttons, and sticky footers to `44px+` touch targets with symmetric spacing and dividers.
+- Added mobile Back/Close navigation in Settings (`/settings`) and `16px` mobile form input sizing to prevent iOS Safari focus auto-zoom.
+
 ## Key Capabilities
 
 - **Everywhere you work** - Desktop client, browser UI, and self-hosted server with a private API.

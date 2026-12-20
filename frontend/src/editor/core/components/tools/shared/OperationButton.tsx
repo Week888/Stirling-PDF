@@ -117,7 +117,7 @@ const OperationButton = ({
             onClick={onEndpointUnavailableClick}
             data-testid={dataTestId}
             data-tour={dataTour}
-            style={{ minHeight: "2.5rem", height: "auto" }}
+            style={{ minHeight: "2.75rem", height: "auto" }}
           >
             {t("tool.signInToUse", "Sign in to use")}
           </Button>
@@ -143,11 +143,11 @@ const OperationButton = ({
       data-testid={dataTestId}
       data-tour={dataTour}
       style={{
-        minHeight: "2.5rem",
+        minHeight: "2.75rem",
         height: "auto",
         position: "relative",
-        marginLeft: tooltipLabel ? 0 : "1rem",
-        marginRight: tooltipLabel ? 0 : "1rem",
+        marginLeft: tooltipLabel ? 0 : "0.5rem",
+        marginRight: tooltipLabel ? 0 : "0.5rem",
         marginTop: tooltipLabel ? 0 : `var(--mantine-spacing-${mt})`,
       }}
     >
@@ -167,7 +167,7 @@ const OperationButton = ({
     // cloneElement handlers would never fire. Wrap in a Box to capture them instead.
     return (
       <Tooltip content={tooltipLabel} position="top" arrow>
-        <Box mr="md" ml="md" mt={mt} style={{ display: "block" }}>
+        <Box mx="xs" mt={mt} style={{ display: "block" }}>
           {button}
         </Box>
       </Tooltip>

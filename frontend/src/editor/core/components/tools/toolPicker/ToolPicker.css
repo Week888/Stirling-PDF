@@ -138,3 +138,33 @@
 .tool-picker__header[data-scrolled] {
   border-bottom-color: var(--c-border-subtle);
 }
+
+/* Mobile & tablet touch ergonomics: meet 44px minimum touch target for every tool row. */
+@media (max-width: 64rem) {
+  .tool-button.sui-btn.mantine-Button-root {
+    min-height: 44px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .tool-button .mantine-Button-label {
+    font-size: 0.9375rem;
+  }
+
+  .tool-subcategory-title {
+    padding-top: 0.5rem;
+    padding-bottom: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .tool-picker__compact-list {
+    gap: 0.375rem;
+  }
+
+  .tool-panel__search input,
+  .search-input-container input {
+    min-height: 42px;
+    font-size: 16px;
+  }
+}

@@ -41,7 +41,7 @@ const RemoveWatermark = (props: BaseToolProps) => {
       {
         title: t("removeWatermark.settings.title", "Detection Rules"),
         isCollapsed: base.settingsCollapsed,
-        onCollapsedClick: handleSettingsClick,
+        onCollapsedClick: base.hasResults ? handleSettingsClick : undefined,
         content: settingsContent,
         tooltip: tooltipContent,
       },

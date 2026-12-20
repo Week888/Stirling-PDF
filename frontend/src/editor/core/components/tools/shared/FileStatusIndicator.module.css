@@ -68,6 +68,16 @@
   white-space: pre;
 }
 
+@media (max-width: 64rem) {
+  .tile {
+    min-height: 56px;
+    padding: 12px 8px;
+    gap: 6px;
+    font-size: 0.875rem;
+    border-radius: 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tile {
     transition: none;
